@@ -1,0 +1,60 @@
+# Optax L-BFGS on 1D Wave Equation (u_tt - 4 u_xx = 0, c = 3) with NeuralODE (float32, zero norm, raw coords)
+exp_path: "./results"
+use_wandb: false
+wandb_project: "pijax"
+wandb_mode: "online"
+log_every: 2000
+
+device: "cuda:0"
+
+res_points_x: 101
+res_points_t: 101
+test_points_x: 101
+test_points_t: 101
+
+models:
+  - name: node
+    active: true
+    config:
+      block: "coupled"
+      d_model: 64
+      depth: 12
+      horizon: 3.0
+      time_order: 4
+      out_dim: 1
+      activation: [tanh]
+  - name: node_single
+    active: false
+    config:
+      block: "single"
+      d_model: 64
+      depth: 24
+      horizon: 3.0
+      time_order: 4
+      out_dim: 1
+      activation: [tanh]
+
+equation: [wave]
+c: 3.0
+weights: {_literal: [0.01, 1.0, 1.0]}
+
+optimizers:
+  - name: lbfgs
+    active: true
+    training_iterations: 40000
+    config:
+      memory_size: 100
+      scale_init_precond: true
+      linesearch: "zoom"
+      max_linesearch_steps: 25
+      approx_dec_rtol: 1.0e-4
+      stepsize_precision: 1.0e-4
+      tol: 1.0e-6
+      initial_guess_strategy: "one"
+
+training_iterations:
+  - 40000
+
+seed: 0
+precision: "float32"
+allow_tf32: false

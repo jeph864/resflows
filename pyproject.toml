@@ -1,0 +1,27 @@
+[project]
+name = "pijax"
+version = "0.1.0"
+description = "Physics Informed Residual Flows — JAX + Flax Linen + Optax implementation (ICML 2026)"
+readme = "README.md"
+authors = [
+    { name = "Jephte Abijuru", email = "jephtea1997@gmail.com" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "jax>=0.4.30",
+    "flax>=0.8.5",
+    "optax>=0.2.4",
+    "numpy>=1.26.0",
+    "matplotlib>=3.9.0",
+    "pyyaml>=6.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

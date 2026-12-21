@@ -1,0 +1,42 @@
+# Optax L-BFGS on 1D Convection (c = 50) with MLP (40k Optax steps ~= PyTorch 2k x max_iter=20)
+exp_path: "./results"
+use_wandb: false
+wandb_project: "pijax"
+wandb_mode: "online"
+log_every: 2000
+
+device: "cuda:1"
+
+res_points_x: 101
+res_points_t: 101
+test_points_x: 101
+test_points_t: 101
+
+models:
+  - name: mlp
+    active: true
+    config:
+      layers: {_literal: [2, 128, 128, 128, 1]}
+      activation: [tanh]
+
+equation: [convection]
+c: 50.0
+weights: {_literal: [1.0, 1.0, 1.0]}
+
+optimizers:
+  - name: lbfgs
+    active: true
+    training_iterations: 40000
+    tolerance_grad: 1e-7
+    config:
+      memory_size: 100
+      scale_init_precond: true
+      linesearch: "zoom"
+      max_linesearch_steps: 25
+      initial_guess_strategy: "one"
+
+training_iterations:
+  - 40000
+
+seed: 0
+precision: "float64"
